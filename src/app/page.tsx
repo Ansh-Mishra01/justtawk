@@ -1,7 +1,9 @@
 import { HeroSection } from '@/components/home/HeroSection';
 import { StatsSection } from '@/components/home/StatsSection';
 import { WhySection } from '@/components/home/WhySection';
-import { home } from '@/lib/data';
+import { SolutionsSection } from '@/components/home/SolutionsSection';
+import { FeaturesSection } from '@/components/home/FeaturesSection';
+import { home, solutions, features } from '@/lib/data';
 
 export default function Home() {
   return (
@@ -9,6 +11,8 @@ export default function Home() {
       <HeroSection data={home.hero} />
       <StatsSection stats={home.stats} />
       <WhySection why={home.why} />
+      <SolutionsSection solutions={solutions} />
+      <FeaturesSection features={features} />
     </div>
   );
 }

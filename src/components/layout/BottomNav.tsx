@@ -2,23 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  Home,
-  Lightbulb,
-  ListChecks,
-  Building2,
-  Tag,
-  Phone,
-} from 'lucide-react';
+import { Home, Building2, Phone, Briefcase } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/', label: 'Home', icon: Home },
-  { href: '/solutions', label: 'Solutions', icon: Lightbulb },
-  { href: '/features', label: 'Features', icon: ListChecks },
-  { href: '/industries', label: 'Industries', icon: Building2 },
-  { href: '/pricing', label: 'Pricing', icon: Tag },
-  { href: '/contact', label: 'Contact', icon: Phone },
+  { href: '/industries-pricing', label: 'Industries & Pricing', icon: Briefcase },
+  { href: '/contact-about', label: 'Contact & About', icon: Phone },
 ];
 
 export function BottomNav() {
@@ -34,7 +24,7 @@ export function BottomNav() {
               key={href}
               href={href}
               className={cn(
-                'flex flex-col items-center justify-center gap-1 text-xs font-medium transition-colors',
+                'flex flex-col items-center justify-center gap-1 text-center text-xs font-medium transition-colors',
                 isActive
                   ? 'text-primary'
                   : 'text-muted-foreground hover:text-primary'
