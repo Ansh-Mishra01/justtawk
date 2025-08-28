@@ -33,7 +33,7 @@ export interface Feature {
 export interface Industry {
   title: string;
   usecase: string;
-  icon: LucideIcon;
+  icon: string;
 }
 
 export interface PricingPlan {

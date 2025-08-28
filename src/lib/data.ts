@@ -118,32 +118,32 @@ export const features: Feature[] = [
 
 export const industries: Industry[] = [
   {
-    icon: ShoppingCart,
+    icon: 'ShoppingCart',
     title: 'E-commerce',
     usecase: 'Recover abandoned carts via WhatsApp.',
   },
   {
-    icon: HeartPulse,
+    icon: 'HeartPulse',
     title: 'Healthcare',
     usecase: 'Send appointment reminders.',
   },
   {
-    icon: GraduationCap,
+    icon: 'GraduationCap',
     title: 'Education',
     usecase: 'Handle admissions queries.',
   },
   {
-    icon: Landmark,
+    icon: 'Landmark',
     title: 'Finance',
     usecase: 'KYC verification & loan support.',
   },
   {
-    icon: ConciergeBell,
+    icon: 'ConciergeBell',
     title: 'Hospitality',
     usecase: 'Booking confirmations & guest feedback.',
   },
   {
-    icon: BriefcaseBusiness,
+    icon: 'BriefcaseBusiness',
     title: 'SaaS',
     usecase: 'Onboarding & customer success automation.',
   },
