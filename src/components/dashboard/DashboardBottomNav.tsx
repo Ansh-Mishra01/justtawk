@@ -20,8 +20,7 @@ export function DashboardBottomNav() {
     <nav className="fixed bottom-0 z-10 w-full max-w-md border-t bg-background/95 backdrop-blur-sm">
       <div className="grid h-20 grid-cols-5">
         {navItems.map(({ href, label, icon: Icon }) => {
-          // Special case for root dashboard page
-          const isActive = (pathname === href) || (pathname.startsWith(href) && href !== '/dashboard') || (pathname === '/dashboard' && href === '/dashboard');
+          const isActive = pathname === href || (pathname.startsWith(href) && href !== '/dashboard');
           return (
             <Link
               key={href}

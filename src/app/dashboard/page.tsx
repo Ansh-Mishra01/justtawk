@@ -35,7 +35,7 @@ export default function DashboardPage() {
         </Card>
         <Card className="text-center">
             <CardContent className="p-3">
-                <PhoneForwarded className="h-6 w-6 text-yellow-500 mx-auto mb-1"/>
+                <PhoneForwarded className="h-6 w-6 text-accent-orange mx-auto mb-1"/>
                 <p className="text-lg font-bold">12</p>
                 <p className="text-xs text-muted-foreground">Pending</p>
             </CardContent>
@@ -63,7 +63,7 @@ export default function DashboardPage() {
       <section className="grid grid-cols-2 gap-4">
            <Card>
                 <CardContent className="p-4 flex items-center gap-4">
-                    <FileClock className="h-7 w-7 text-yellow-500"/>
+                    <FileClock className="h-7 w-7 text-accent-orange"/>
                     <div>
                         <p className="text-2xl font-bold">15</p>
                         <p className="text-sm text-muted-foreground">Pending</p>

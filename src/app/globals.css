@@ -22,6 +22,7 @@ body {
     --muted-foreground: 0 0% 47%;
     --accent: 172 100% 37%;
     --accent-foreground: 0 0% 100%;
+    --accent-orange: 16 100% 60%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 90%;
@@ -49,6 +50,7 @@ body {
     --muted-foreground: 217.9 10.6% 64.9%;
     --accent: 172 100% 42%;
     --accent-foreground: 0 0% 100%;
+    --accent-orange: 16 100% 60%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 215 27.9% 16.9%;

@@ -30,7 +30,7 @@ const agentTickets: Ticket[] = [
 ];
 
 const statusColors: Record<TicketStatus, string> = {
-  Pending: 'bg-yellow-500 text-white',
+  Pending: 'bg-accent-orange text-white',
   Completed: 'bg-blue-500 text-white',
   Resolved: 'bg-green-500 text-white',
 };
