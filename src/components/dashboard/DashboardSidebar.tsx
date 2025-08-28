@@ -7,7 +7,9 @@ import {
   SidebarContent,
   SidebarMenu,
   SidebarMenuItem,
-  SidebarMenuButton
+  SidebarMenuButton,
+  SidebarHeader,
+  SidebarFooter,
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -16,6 +18,7 @@ import {
   DollarSign,
   Ticket,
   ChevronLeft,
+  MessageCircle,
 } from 'lucide-react';
 import { Button } from '../ui/button';
 
@@ -32,6 +35,12 @@ export function DashboardSidebar() {
 
   return (
     <Sidebar side="left" collapsible="icon">
+       <SidebarHeader>
+        <div className="flex items-center gap-2 p-2 justify-center group-data-[collapsible=icon]:hidden">
+             <MessageCircle className="h-7 w-7 text-primary" />
+            <span className="font-headline text-xl font-bold text-foreground">Justtawk</span>
+        </div>
+      </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
           {navItems.map(({ href, label, icon: Icon }) => (
@@ -42,24 +51,24 @@ export function DashboardSidebar() {
                         isActive={pathname === href}
                         tooltip={label}
                     >
-                        <a>
+                        <div>
                             <Icon />
                             <span>{label}</span>
-                        </a>
+                        </div>
                     </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
       </SidebarContent>
-       <div className="p-2 mt-auto">
+       <SidebarFooter>
          <Link href="/" passHref>
             <Button variant="outline" className="w-full justify-start gap-2 p-2">
                 <ChevronLeft />
                 <span className="group-data-[collapsible=icon]:hidden">Exit</span>
             </Button>
          </Link>
-       </div>
+       </SidebarFooter>
     </Sidebar>
   );
 }

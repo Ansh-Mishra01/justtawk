@@ -1,11 +1,12 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Phone, PhoneMissed, PhoneForwarded, FileCheck, FileClock, FileQuestion, Users } from 'lucide-react';
+import { Phone, PhoneMissed, PhoneForwarded, FileCheck, FileClock, FileQuestion } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const monthlyQueriesData = [
     { month: 'Jan', queries: 400 },
@@ -17,9 +18,9 @@ const monthlyQueriesData = [
 ];
 
 const agents = [
-    { name: 'Ravi Kumar', status: 'Online', tickets: 5 },
-    { name: 'Priya Sharma', status: 'Offline', tickets: 2 },
-    { name: 'Amit Singh', status: 'On Call', tickets: 8 },
+    { name: 'Ravi Kumar', status: 'Online' },
+    { name: 'Priya Sharma', status: 'Offline' },
+    { name: 'Amit Singh', status: 'On Call' },
 ];
 
 export default function DashboardPage() {
@@ -27,7 +28,6 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold font-headline">Dashboard</h1>
       
-      {/* Call Details */}
       <Card>
         <CardHeader>
           <CardTitle>Call Details</CardTitle>
@@ -51,7 +51,6 @@ export default function DashboardPage() {
         </CardContent>
       </Card>
       
-      {/* Net Customer Queries */}
        <Card>
         <CardHeader>
           <CardTitle>Net Customer Queries</CardTitle>
@@ -70,7 +69,6 @@ export default function DashboardPage() {
         </CardContent>
       </Card>
 
-      {/* Ticket Summary */}
        <Card>
         <CardHeader>
           <CardTitle>Ticket Summary</CardTitle>
@@ -99,7 +97,6 @@ export default function DashboardPage() {
         </CardContent>
       </Card>
 
-      {/* Agent List */}
        <Card>
         <CardHeader>
           <CardTitle>Agents</CardTitle>

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { LogOut, User, MessageCircle } from 'lucide-react';
+import { LogOut, User } from 'lucide-react';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -19,8 +19,6 @@ export function DashboardHeader() {
     <header className="flex h-16 w-full items-center justify-between border-b bg-background px-4">
         <div className="flex items-center gap-2">
             <SidebarTrigger />
-            <MessageCircle className="h-7 w-7 text-primary" />
-            <span className="font-headline text-xl font-bold text-foreground">Justtawk</span>
         </div>
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
