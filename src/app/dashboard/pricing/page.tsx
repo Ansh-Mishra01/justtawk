@@ -12,7 +12,6 @@ export default function DashboardPricingPage() {
     const { toast } = useToast();
 
     const handleSubscribe = (planName: string) => {
-        // Mock payment gateway interaction
         toast({
             title: 'Redirecting to Payment...',
             description: `You are subscribing to the ${planName} plan.`,
@@ -20,16 +19,16 @@ export default function DashboardPricingPage() {
     };
 
   return (
-    <div className="space-y-6">
+    <div className="p-4 space-y-6">
       <header className="text-left">
           <h1 className="text-2xl font-bold font-headline">Pricing Plans</h1>
           <p className="text-muted-foreground">Upgrade your plan to unlock more features.</p>
       </header>
-       <div className="grid gap-8">
+       <div className="grid gap-6">
           {dashboardPricing.map((plan) => (
-            <Card key={plan.plan} className={cn('flex flex-col', plan.popular && 'border-2 border-primary shadow-xl')}>
+            <Card key={plan.plan} className={cn('flex flex-col relative overflow-hidden', plan.popular && 'border-2 border-primary shadow-lg')}>
                  {plan.popular && (
-                    <Badge className="absolute -top-3 right-4 bg-gradient-to-r from-primary to-accent text-white">
+                    <Badge className="absolute -top-3 right-4 bg-gradient-to-r from-primary to-accent text-white shadow-md">
                     Most Popular
                     </Badge>
                 )}

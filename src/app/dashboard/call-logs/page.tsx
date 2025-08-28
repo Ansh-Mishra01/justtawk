@@ -1,77 +1,87 @@
 'use client';
 
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Button } from '@/components/ui/button';
-import { Filter } from 'lucide-react';
+import { Phone, PhoneMissed, PhoneIncoming } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { cn } from '@/lib/utils';
 
-const callLogs = [
-  { id: 1, from: '+91 1234567890', to: 'Sales', duration: '2:35', date: '2024-07-28', status: 'Connected' },
-  { id: 2, from: '+91 2345678901', to: 'Support', duration: '0:45', date: '2024-07-28', status: 'Missed' },
-  { id: 3, from: '+91 3456789012', to: 'Support', duration: '5:10', date: '2024-07-27', status: 'Connected' },
-  { id: 4, from: '+91 4567890123', to: 'Sales', duration: '1:12', date: '2024-07-27', status: 'Voicemail' },
-  { id: 5, from: '+91 5678901234', to: 'General', duration: '3:00', date: '2024-07-26', status: 'Connected' },
+type CallStatus = 'Connected' | 'Missed';
+
+type CallLog = {
+  id: number;
+  caller: string;
+  number: string;
+  status: CallStatus;
+  time: string;
+};
+
+const callLogs: CallLog[] = [
+  { id: 1, caller: 'Rohan Sharma', number: '+91 9876543210', status: 'Connected', time: '10:45 AM' },
+  { id: 2, caller: 'Priya Patel', number: '+91 8765432109', status: 'Missed', time: '10:30 AM' },
+  { id: 3, caller: 'Amit Kumar', number: '+91 7654321098', status: 'Connected', time: 'Yesterday' },
+  { id: 4, caller: 'Sneha Reddy', number: '+91 6543210987', status: 'Connected', time: 'Yesterday' },
+  { id: 5, caller: 'Unknown', number: '+91 5432109876', status: 'Missed', time: '2 days ago' },
 ];
 
+const statusIcons: Record<CallStatus, React.ElementType> = {
+  Connected: PhoneIncoming,
+  Missed: PhoneMissed,
+};
+
+const statusColors: Record<CallStatus, string> = {
+    Connected: 'text-green-500',
+    Missed: 'text-red-500',
+}
+
 export default function CallLogsPage() {
+  const [filter, setFilter] = useState<string>('All');
+
+  const filteredLogs = callLogs.filter(
+    (log) => filter === 'All' || log.status === filter
+  );
+
   return (
-    <div className="space-y-6">
-       <h1 className="text-2xl font-bold font-headline">Call Logs</h1>
-       <Card>
-         <CardHeader>
-             <CardTitle>Filter Logs</CardTitle>
-             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-                 <Input type="date" />
-                 <Select>
-                     <SelectTrigger>
-                         <SelectValue placeholder="Filter by status" />
-                     </SelectTrigger>
-                     <SelectContent>
-                         <SelectItem value="connected">Connected</SelectItem>
-                         <SelectItem value="missed">Missed</SelectItem>
-                         <SelectItem value="voicemail">Voicemail</SelectItem>
-                     </SelectContent>
-                 </Select>
-                 <Button>
-                     <Filter className="mr-2" />
-                     Apply Filters
-                 </Button>
-             </div>
-         </CardHeader>
-         <CardContent>
-           <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>From</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead>Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {callLogs.map((log) => (
-                <TableRow key={log.id}>
-                  <TableCell className="font-mono">{log.from}</TableCell>
-                  <TableCell>{log.date}</TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={
-                        log.status === 'Connected' ? 'default' :
-                        log.status === 'Missed' ? 'destructive' : 'secondary'
-                      }
-                      className={log.status === 'Connected' ? 'bg-green-100 text-green-800' : ''}
-                    >
-                      {log.status}
-                    </Badge>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-         </CardContent>
-       </Card>
+    <div className="p-4 space-y-6">
+      <div className="flex justify-between items-center">
+        <h1 className="text-2xl font-bold font-headline">Call Logs</h1>
+        <Select value={filter} onValueChange={setFilter}>
+          <SelectTrigger className="w-[150px]">
+            <SelectValue placeholder="Filter..." />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="All">All Calls</SelectItem>
+            <SelectItem value="Connected">Connected</SelectItem>
+            <SelectItem value="Missed">Missed</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="space-y-3">
+        {filteredLogs.map((log) => {
+           const Icon = statusIcons[log.status];
+           return (
+            <Card key={log.id}>
+                <CardContent className="p-3 flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                        <Icon className={cn("h-6 w-6", statusColors[log.status])} />
+                        <div>
+                            <p className="font-semibold">{log.caller}</p>
+                            <p className="text-sm text-muted-foreground">{log.number}</p>
+                        </div>
+                    </div>
+                    <p className="text-xs text-muted-foreground">{log.time}</p>
+                </CardContent>
+            </Card>
+           )
+        })}
+      </div>
     </div>
   );
 }

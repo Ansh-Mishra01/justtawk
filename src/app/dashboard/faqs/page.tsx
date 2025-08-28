@@ -1,37 +1,73 @@
+'use client';
+
+import { useState } from 'react';
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import { Input } from '@/components/ui/input';
+import { Search } from 'lucide-react';
 
-const faqs = {
-  "General": [
-    { q: "How do I reset my password?", a: "You can reset your password from the login screen by clicking 'Forgot Password'." },
-    { q: "How do I update my profile information?", a: "Navigate to the Profile section from the user menu to update your details." }
+type FAQ = {
+  q: string;
+  a: string;
+};
+
+type FAQs = Record<string, FAQ[]>;
+
+const faqs: FAQs = {
+  "Onboarding": [
+    { q: "How do I set up my account?", a: "Follow the step-by-step guide on the registration page. You'll need your name, company details, and to select an industry." },
+    { q: "Can I change my assigned number?", a: "The assigned number is currently fixed, but we are working on providing options for custom numbers in the future." }
   ],
   "Billing": [
-    { q: "Where can I find my invoices?", a: "All your past invoices are available in the 'Billing' section of your account." },
-    { q: "How do I change my payment method?", a: "You can update your payment method under Account > Billing > Payment Methods." }
+    { q: "Where can I find my invoices?", a: "Invoices are available under the 'Pricing' tab. You can view your current plan and subscription details." },
+    { q: "How do I upgrade my plan?", a: "You can upgrade your plan anytime from the 'Pricing' tab by selecting a new plan and completing the payment." }
   ],
-  "Technical": [
-    { q: "What are the system requirements?", a: "Our platform is web-based and works on all modern browsers like Chrome, Firefox, and Safari." },
-    { q: "How do I clear my cache?", a: "Instructions for clearing cache vary by browser. Please refer to your browser's help documentation." }
+  "Features": [
+    { q: "How does the AI ticket system work?", a: "Our AI automatically categorizes and responds to common queries based on the industry template you selected during setup." },
+    { q: "Can I customize the FAQ for my industry?", a: "Currently, the FAQs are predefined. Customization options will be available in a future update." }
   ]
 };
 
 export default function FaqsPage() {
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredFaqs = Object.entries(faqs).reduce<FAQs>((acc, [category, items]) => {
+    const filteredItems = items.filter(
+      item =>
+        item.q.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.a.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+    if (filteredItems.length > 0) {
+      acc[category] = filteredItems;
+    }
+    return acc;
+  }, {});
+
   return (
-    <div className="space-y-6">
+    <div className="p-4 space-y-6">
        <h1 className="text-2xl font-bold font-headline">Solution FAQs</h1>
-       <p className="text-muted-foreground">Find answers to common questions about using Justtawk.</p>
+       
+       <div className="relative">
+         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+         <Input 
+           type="search" 
+           placeholder="Search for answers..."
+           className="pl-10"
+           value={searchTerm}
+           onChange={(e) => setSearchTerm(e.target.value)}
+          />
+       </div>
        
        <Accordion type="single" collapsible className="w-full">
-         {Object.entries(faqs).map(([category, items], index) => (
+         {Object.entries(filteredFaqs).map(([category, items]) => (
             <div key={category}>
                 <h2 className="text-lg font-semibold mt-6 mb-2">{category}</h2>
                 {items.map((item, itemIndex) => (
-                     <AccordionItem key={`${category}-${itemIndex}`} value={`item-${index}-${itemIndex}`}>
+                     <AccordionItem key={`${category}-${itemIndex}`} value={`item-${category}-${itemIndex}`}>
                         <AccordionTrigger>{item.q}</AccordionTrigger>
                         <AccordionContent>
                            {item.a}
