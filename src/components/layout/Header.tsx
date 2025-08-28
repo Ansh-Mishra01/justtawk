@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { useRegion } from '@/hooks/useRegion';
 import type { Region } from '@/lib/types';
 import { Globe, KeyRound } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 
 export function Header() {
   const { region, setRegion } = useRegion();
@@ -36,6 +37,11 @@ export function Header() {
             </SelectItem>
           </SelectContent>
         </Select>
+
+        <div className="flex items-center gap-2">
+            <MessageCircle className="h-8 w-8 text-primary" />
+            <span className="font-headline text-2xl font-bold text-foreground">Justtawk</span>
+        </div>
 
         <Button variant="ghost" size="sm">
           <KeyRound className="mr-2 h-4 w-4" />
