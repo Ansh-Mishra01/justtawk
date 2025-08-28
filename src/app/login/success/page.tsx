@@ -8,6 +8,12 @@ import { CheckCircle2, ArrowRight } from 'lucide-react';
 export default function RegistrationSuccessPage() {
   const router = useRouter();
 
+  const handleGoToDashboard = () => {
+    // Persist the authentication state
+    localStorage.setItem('justtawk-auth-status', 'true');
+    router.push('/dashboard');
+  };
+
   return (
     <div className="p-4 flex flex-col items-center justify-center min-h-full bg-gradient-to-b from-primary/10 to-background">
       <Card className="w-full max-w-sm text-center">
@@ -26,7 +32,7 @@ export default function RegistrationSuccessPage() {
           <Button
             size="lg"
             className="w-full font-bold bg-gradient-to-r from-primary to-accent text-white shadow-lg"
-            onClick={() => router.push('/dashboard')}
+            onClick={handleGoToDashboard}
           >
             Go to Dashboard
             <ArrowRight className="ml-2 h-5 w-5" />
