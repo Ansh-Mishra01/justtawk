@@ -11,7 +11,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { useRegion } from '@/hooks/useRegion';
 import type { Region } from '@/lib/types';
-import { Globe, KeyRound } from 'lucide-react';
+import { Globe, ArrowRight } from 'lucide-react';
 import { MessageCircle } from 'lucide-react';
 
 export function Header() {
@@ -45,11 +45,12 @@ export function Header() {
         </div>
 
         <Link href="/login" passHref>
-          <Button variant="ghost" size="sm" asChild>
-            <a>
-              <KeyRound className="mr-2 h-4 w-4" />
-              Login
-            </a>
+          <Button 
+            size="sm" 
+            className="font-bold bg-gradient-to-r from-primary to-accent text-white shadow-lg animate-pulse"
+          >
+            Login
+            <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </Link>
       </div>

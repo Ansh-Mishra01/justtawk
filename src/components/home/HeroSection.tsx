@@ -3,6 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import type { HomeData } from '@/lib/types';
+import Link from 'next/link';
 
 interface HeroSectionProps {
   data: HomeData['hero'];
@@ -38,6 +39,17 @@ export function HeroSection({ data }: HeroSectionProps) {
         >
           {data.cta_secondary}
         </Button>
+      </div>
+       <div className="mt-12">
+        <Link href="/login" passHref>
+           <Button
+              className="w-full font-bold bg-gradient-to-r from-primary to-accent text-white shadow-lg animate-pulse"
+              size="lg"
+            >
+              Login to Continue
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+        </Link>
       </div>
     </div>
   );
