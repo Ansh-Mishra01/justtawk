@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
-import { usePathname } from 'next/navigation';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { Header } from '@/components/layout/Header';
-import { BottomNav } from '@/components/layout/BottomNav';
 import { RegionProvider } from '@/hooks/useRegion';
 import { AppLayout } from '@/components/layout/AppLayout';
 

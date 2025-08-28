@@ -7,8 +7,10 @@ import { BottomNav } from "./BottomNav";
 export function AppLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     const isDashboard = pathname.startsWith('/dashboard');
+    const isLoginFlow = pathname.startsWith('/login');
 
-    if (isDashboard) {
+
+    if (isDashboard || isLoginFlow) {
         return <div className="relative mx-auto flex h-screen w-full max-w-md flex-col bg-background shadow-2xl">{children}</div>;
     }
 
