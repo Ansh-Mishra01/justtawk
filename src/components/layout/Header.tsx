@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import {
   Select,
   SelectContent,
@@ -43,10 +44,14 @@ export function Header() {
             <span className="font-headline text-2xl font-bold text-foreground">Justtawk</span>
         </div>
 
-        <Button variant="ghost" size="sm">
-          <KeyRound className="mr-2 h-4 w-4" />
-          Login
-        </Button>
+        <Link href="/login" passHref>
+          <Button variant="ghost" size="sm" asChild>
+            <a>
+              <KeyRound className="mr-2 h-4 w-4" />
+              Login
+            </a>
+          </Button>
+        </Link>
       </div>
     </header>
   );

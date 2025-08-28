@@ -5,6 +5,7 @@ import type {
   Industry,
   PricingPlan,
   ContactInfo,
+  DashboardPricingPlan,
 } from './types';
 
 import {
@@ -179,6 +180,41 @@ export const pricing: PricingPlan[] = [
     cta: 'Contact Sales',
   },
 ];
+
+export const dashboardPricing: DashboardPricingPlan[] = [
+  {
+    plan: 'Startup',
+    price: '₹7,999',
+    features: [
+      'Ideal for new businesses',
+      'Basic call features',
+      'Standard support'
+    ],
+    cta: 'Subscribe',
+  },
+  {
+    plan: 'Growth',
+    price: '₹9,999',
+    features: [
+      'Perfect for growing teams',
+      'Advanced analytics',
+      'Priority support'
+    ],
+    cta: 'Subscribe',
+    popular: true,
+  },
+  {
+    plan: 'Enterprise',
+    price: '₹12,999',
+    features: [
+      'For large-scale operations',
+      'Dedicated account manager',
+      'Custom integrations'
+    ],
+    cta: 'Subscribe',
+  },
+];
+
 
 export const contact: ContactInfo = {
   form: ['name', 'email', 'phone', 'message'],

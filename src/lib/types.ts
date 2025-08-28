@@ -44,6 +44,11 @@ export interface PricingPlan {
   popular?: boolean;
 }
 
+export interface DashboardPricingPlan extends Omit<PricingPlan, 'price'> {
+  price: string; 
+}
+
+
 export interface ContactInfo {
   form: string[];
   email: string;

@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { usePathname } from 'next/navigation';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/Header';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { RegionProvider } from '@/hooks/useRegion';
+import { AppLayout } from '@/components/layout/AppLayout';
 
 export const metadata: Metadata = {
   title: 'Justtawk Mobile',
@@ -27,14 +29,10 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <RegionProvider>
-          <div className="relative mx-auto flex min-h-screen w-full max-w-md flex-col bg-background shadow-2xl">
-            <Header />
-            <main className="flex-1 overflow-y-auto pb-24 pt-16">
+            <AppLayout>
               {children}
-            </main>
-            <BottomNav />
+            </AppLayout>
             <Toaster />
-          </div>
         </RegionProvider>
       </body>
     </html>
