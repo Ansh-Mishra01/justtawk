@@ -27,8 +27,9 @@ export default function LoginPage() {
 
   const handleLogin = () => {
     setIsLoading(true);
-    // Simulate OTP verification
+    // Simulate OTP verification and persist auth state
     setTimeout(() => {
+      localStorage.setItem('justtawk-auth-status', 'true');
       router.push('/login/basic-info');
     }, 1500);
   };

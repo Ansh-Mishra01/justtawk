@@ -17,6 +17,12 @@ import { MessageCircle } from 'lucide-react';
 export function Header() {
   const { region, setRegion } = useRegion();
 
+  const handleLogout = () => {
+    // In a real app, you'd also clear the auth state from Firebase
+    localStorage.removeItem('justtawk-auth-status');
+  };
+
+
   return (
     <header className="fixed top-0 z-10 w-full max-w-md border-b bg-background/80 backdrop-blur-sm">
       <div className="flex h-16 items-center justify-between px-4">
@@ -48,6 +54,7 @@ export function Header() {
           <Button 
             size="sm" 
             className="font-bold bg-gradient-to-r from-primary to-accent text-white shadow-lg animate-pulse"
+            onClick={handleLogout}
           >
             Login
             <ArrowRight className="ml-2 h-4 w-4" />

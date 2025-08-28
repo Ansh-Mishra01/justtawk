@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu"
   
 
-export function DashboardHeader() {
+export function DashboardHeader({ onLogout }: { onLogout: () => void }) {
   return (
     <header className="fixed top-0 z-10 flex h-16 w-full max-w-md items-center justify-between border-b bg-background px-4">
         <div className="flex items-center gap-2">
@@ -34,12 +34,10 @@ export function DashboardHeader() {
                     <span>Profile</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <Link href="/" passHref>
-                    <DropdownMenuItem>
-                        <LogOut className="mr-2 h-4 w-4" />
-                        <span>Log out</span>
-                    </DropdownMenuItem>
-                </Link>
+                <DropdownMenuItem onClick={onLogout}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
+                </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
     </header>
